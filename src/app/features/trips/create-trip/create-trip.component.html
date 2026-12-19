@@ -1,0 +1,191 @@
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+      <div class="card shadow-sm border-0 p-4">
+
+        <h2 class="fw-bold mb-2">
+          Plan Your Weekend ✈️
+        </h2>
+
+        <p class="text-muted mb-4">
+          Add your destination and start planning your adventure.
+        </p>
+
+
+        @if (error()) {
+          <div class="alert alert-danger">
+            {{ error() }}
+          </div>
+        }
+
+
+        <form [formGroup]="tripForm" (ngSubmit)="onSubmit()">
+
+          <!-- Trip Title -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Trip Title *
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Example: Weekend in Austin"
+              formControlName="title"
+            >
+
+            @if (
+              tripForm.controls.title.touched &&
+              tripForm.controls.title.invalid
+            ) {
+              <small class="text-danger">
+                Trip title is required.
+              </small>
+            }
+
+          </div>
+
+
+          <!-- Destination -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Destination *
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Example: Austin, Texas"
+              formControlName="destination"
+            >
+
+            @if (
+              tripForm.controls.destination.touched &&
+              tripForm.controls.destination.invalid
+            ) {
+              <small class="text-danger">
+                Destination is required.
+              </small>
+            }
+
+          </div>
+
+
+          <!-- Dates -->
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">
+                Start Date *
+              </label>
+
+              <input
+                type="date"
+                class="form-control"
+                formControlName="startDate"
+              >
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">
+                End Date *
+              </label>
+
+              <input
+                type="date"
+                class="form-control"
+                formControlName="endDate"
+              >
+
+            </div>
+
+          </div>
+
+
+          <!-- Budget -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Budget ($) *
+            </label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="budget"
+              min="0"
+            >
+
+            @if (
+              tripForm.controls.budget.touched &&
+              tripForm.controls.budget.invalid
+            ) {
+              <small class="text-danger">
+                Please enter a valid budget.
+              </small>
+            }
+
+          </div>
+
+
+          <!-- Description -->
+          <div class="mb-4">
+
+            <label class="form-label">
+              Description
+            </label>
+
+            <textarea
+              class="form-control"
+              rows="3"
+              placeholder="Tell us about your trip..."
+              formControlName="description"
+            ></textarea>
+
+          </div>
+
+
+          <!-- Buttons -->
+          <div class="d-flex gap-2">
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="submitting()"
+            >
+              @if (submitting()) {
+                Saving...
+              } @else {
+                Create Trip
+              }
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              (click)="routerBack()"
+              disabled
+            >
+              Cancel
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

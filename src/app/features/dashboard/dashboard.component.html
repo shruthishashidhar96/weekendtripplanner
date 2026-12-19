@@ -1,0 +1,204 @@
+<!-- Search and Filters -->
+<div class="row g-3 mb-4">
+
+    <!-- Search -->
+    <div class="col-md-5">
+        <label class="form-label fw-semibold">Search Trips</label>
+
+        <input type="text" class="form-control" placeholder="Search by title or destination..." [value]="searchText()"
+            (input)="searchText.set($any($event.target).value)" />
+    </div>
+
+    <!-- Filter -->
+    <div class="col-md-3">
+        <label class="form-label fw-semibold">Filter Trips</label>
+
+        <select class="form-select" [value]="selectedFilter()" (change)="selectedFilter.set($any($event.target).value)">
+            <option value="all">All Trips</option>
+            <option value="upcoming">Upcoming Trips</option>
+            <option value="past">Past Trips</option>
+        </select>
+    </div>
+
+    <!-- Sort -->
+    <div class="col-md-4">
+        <label class="form-label fw-semibold">Sort By</label>
+
+        <select class="form-select" [value]="sortOrder()" (change)="sortOrder.set($any($event.target).value)">
+            <option value="soonest">Earliest First</option>
+            <option value="latest">Latest First</option>
+        </select>
+    </div>
+
+</div>
+
+
+
+
+<div class="container py-4">
+
+    <!-- Dashboard Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold">Welcome, Explorer! ✈️</h2>
+
+            <p class="text-muted">
+                Plan your next weekend adventure.
+            </p>
+        </div>
+
+    </div>
+
+
+    @if (!searchText().trim()) {
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0 p-3">
+
+                <h6 class="text-muted">Total Trips</h6>
+
+                <h3 class="fw-bold">
+                    {{ totalTrips() }}
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm border-0 p-3">
+
+                <h6 class="text-muted">Total Planned Budget</h6>
+
+                <h3 class="fw-bold">
+                    {{ totalBudget() | currency }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+    }
+
+
+    <!-- Trips Section -->
+    <h4 class="fw-bold mb-3">My Weekend Trips</h4>
+
+
+    @if (loading()) {
+
+    <div class="text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="mt-2">Loading your trips...</p>
+    </div>
+
+    }
+
+    @else if (error()) {
+
+    <div class="alert alert-danger">
+        {{ error() }}
+    </div>
+
+    }
+
+    @else if (trips().length === 0) {
+
+    <div class="alert alert-info">
+        No trips found. Start planning your next adventure!
+    </div>
+
+    }
+
+    @else {
+
+    <div class="row g-4">
+
+        @for (trip of filteredTrips(); track trip.id) {
+        <a [routerLink]="['/trips', trip.id]" class="text-decoration-none text-dark">
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="card h-100 shadow-sm border-0">
+
+                    <div class="trip-banner text-center py-4">
+
+                        <span class="display-3">
+                            {{ trip.emoji }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-body">
+
+                        <h5 class="card-title fw-bold">
+                            {{ trip.title }}
+                        </h5>
+
+                        <p class="text-muted mb-2">
+                            📍 {{ trip.destination }}
+                        </p>
+
+                        <p class="small text-muted">
+                            {{ trip.startDate | date:'mediumDate' }}
+                            -
+                            {{ trip.endDate | date:'mediumDate' }}
+                        </p>
+
+                        <p>{{ trip.description }}</p>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+
+                            <span class="text-muted">
+                                Budget
+                            </span>
+
+                            <strong>
+                                {{ trip.budget | currency }}
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-2">
+
+                            <span class="text-muted">
+                                Spent
+                            </span>
+
+                            <strong class="text-success">
+                                {{ trip.spent | currency }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </a>
+        }
+        @empty {
+        <div class="text-center py-5">
+            <h5>No trips found</h5>
+            <p class="text-muted">
+                Try changing your search or filter.
+            </p>
+        </div>
+        }
+
+    </div>
+
+    }
+
+</div>

@@ -1,0 +1,100 @@
+
+<div class="container py-5">
+
+  <h2 class="mb-4">Edit Trip</h2>
+
+  @if (loading()) {
+    <p>Loading trip information...</p>
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!loading() && !errorMessage()) {
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+
+        <form [formGroup]="tripForm" (ngSubmit)="updateTrip()">
+
+          <div class="mb-3">
+            <label class="form-label">Trip Title</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="title"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Destination</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="destination"
+            />
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Start Date</label>
+              <input
+                type="date"
+                class="form-control"
+                formControlName="startDate"
+              />
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">End Date</label>
+              <input
+                type="date"
+                class="form-control"
+                formControlName="endDate"
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Budget ($)</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="budget"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea
+              class="form-control"
+              rows="4"
+              formControlName="description"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary me-2"
+            [disabled]="saving()"
+          >
+            {{ saving() ? 'Saving...' : 'Save Changes' }}
+          </button>
+
+          <a
+            [routerLink]="['/trips', tripId]"
+            class="btn btn-outline-secondary"
+          >
+            Cancel
+          </a>
+
+        </form>
+
+      </div>
+    </div>
+  }
+
+</div>

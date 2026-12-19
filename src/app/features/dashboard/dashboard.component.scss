@@ -1,0 +1,13 @@
+.trip-banner {
+  background: #eaf3ff;
+  min-height: 130px;
+}
+
+.card {
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
